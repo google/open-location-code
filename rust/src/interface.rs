@@ -113,8 +113,8 @@ pub fn point_to_integers(pt: Point<f64>) -> (i64, i64) {
     let mut lng_val = (lng * LNG_INTEGER_MULTIPLIER as f64).floor() as i64;
     lng_val += LONGITUDE_MAX as i64 * LNG_INTEGER_MULTIPLIER;
     if lng_val < 0 {
-        lng_val = lng_val % (2 * LONGITUDE_MAX as i64 * LNG_INTEGER_MULTIPLIER)
-            + (2 * LONGITUDE_MAX as i64 * LNG_INTEGER_MULTIPLIER)
+        // Euclidean remainder, so an exact multiple of 360 degrees ends up at 0 (not 360).
+        lng_val = lng_val.rem_euclid(2 * LONGITUDE_MAX as i64 * LNG_INTEGER_MULTIPLIER)
     } else if lng_val >= 2 * LONGITUDE_MAX as i64 * LNG_INTEGER_MULTIPLIER {
         lng_val = lng_val % (2 * LONGITUDE_MAX as i64 * LNG_INTEGER_MULTIPLIER)
     }

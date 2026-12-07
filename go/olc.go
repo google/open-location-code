@@ -247,9 +247,11 @@ func latitudeAsInteger(latDegrees float64) int64 {
 func longitudeAsInteger(lngDegrees float64) int64 {
 	lngVal := int64(math.Floor(lngDegrees * finalLngPrecision))
 	lngVal += lngMax * finalLngPrecision
-	if lngVal <= 0 {
+	if lngVal < 0 {
 		lngVal = lngVal%(2*lngMax*finalLngPrecision) + 2*lngMax*finalLngPrecision
-	} else if lngVal >= 2*lngMax*finalLngPrecision {
+	}
+	// An exact multiple of 360 degrees must end up at 0, not 360.
+	if lngVal >= 2*lngMax*finalLngPrecision {
 		lngVal = lngVal % (2 * lngMax * finalLngPrecision)
 	}
 	return lngVal

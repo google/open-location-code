@@ -344,9 +344,11 @@
     var lngVal = Math.floor(longitude * FINAL_LNG_PRECISION_);
     lngVal += LONGITUDE_MAX_ * FINAL_LNG_PRECISION_;
     if (lngVal < 0) {
+      // The second % keeps an exact multiple of 360 degrees at 0 (not 360).
       lngVal =
-        (lngVal % (2 * LONGITUDE_MAX_ * FINAL_LNG_PRECISION_)) +
-        2 * LONGITUDE_MAX_ * FINAL_LNG_PRECISION_;
+        ((lngVal % (2 * LONGITUDE_MAX_ * FINAL_LNG_PRECISION_)) +
+          2 * LONGITUDE_MAX_ * FINAL_LNG_PRECISION_) %
+        (2 * LONGITUDE_MAX_ * FINAL_LNG_PRECISION_);
     } else if (lngVal >= 2 * LONGITUDE_MAX_ * FINAL_LNG_PRECISION_) {
       lngVal = lngVal % (2 * LONGITUDE_MAX_ * FINAL_LNG_PRECISION_);
     }

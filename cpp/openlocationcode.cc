@@ -62,9 +62,11 @@ int64_t latitudeToInteger(double latitude) {
 int64_t longitudeToInteger(double longitude) {
   int64_t lng = floor(longitude * kGridLngPrecisionInverse);
   lng += kLongitudeMaxDegrees * kGridLngPrecisionInverse;
-  if (lng <= 0) {
-    lng = lng % (2 * kLongitudeMaxDegrees * kGridLngPrecisionInverse) +
-          2 * kLongitudeMaxDegrees * kGridLngPrecisionInverse;
+  if (lng < 0) {
+    // The second % keeps an exact multiple of 360 degrees at 0 (not 360).
+    lng = (lng % (2 * kLongitudeMaxDegrees * kGridLngPrecisionInverse) +
+           2 * kLongitudeMaxDegrees * kGridLngPrecisionInverse) %
+          (2 * kLongitudeMaxDegrees * kGridLngPrecisionInverse);
   } else if (lng >= 2 * kLongitudeMaxDegrees * kGridLngPrecisionInverse) {
     lng = lng % (2 * kLongitudeMaxDegrees * kGridLngPrecisionInverse);
   }

@@ -394,9 +394,11 @@ function _locationToIntegers(latitude, longitude) {
   var lngVal = Math.floor(longitude * FINAL_LNG_PRECISION);
   lngVal += LONGITUDE_MAX * FINAL_LNG_PRECISION;
   if (lngVal < 0) {
+    // The second % keeps an exact multiple of 360 degrees at 0 (not 360).
     lngVal =
-      (lngVal % (2 * LONGITUDE_MAX * FINAL_LNG_PRECISION)) +
-      2 * LONGITUDE_MAX * FINAL_LNG_PRECISION;
+      ((lngVal % (2 * LONGITUDE_MAX * FINAL_LNG_PRECISION)) +
+        2 * LONGITUDE_MAX * FINAL_LNG_PRECISION) %
+      (2 * LONGITUDE_MAX * FINAL_LNG_PRECISION);
   } else if (lngVal >= 2 * LONGITUDE_MAX * FINAL_LNG_PRECISION) {
     lngVal = lngVal % (2 * LONGITUDE_MAX * FINAL_LNG_PRECISION);
   }

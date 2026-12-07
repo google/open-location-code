@@ -677,9 +677,8 @@ public final class OpenLocationCode {
     }
     lng += LONGITUDE_MAX * LNG_INTEGER_MULTIPLIER;
     if (lng < 0) {
-      lng =
-          lng % (2 * LONGITUDE_MAX * LNG_INTEGER_MULTIPLIER)
-              + 2 * LONGITUDE_MAX * LNG_INTEGER_MULTIPLIER;
+      // Floor modulo, so an exact multiple of 360 degrees ends up at 0 (not 360).
+      lng = Math.floorMod(lng, 2 * LONGITUDE_MAX * LNG_INTEGER_MULTIPLIER);
     } else if (lng >= 2 * LONGITUDE_MAX * LNG_INTEGER_MULTIPLIER) {
       lng = lng % (2 * LONGITUDE_MAX * LNG_INTEGER_MULTIPLIER);
     }

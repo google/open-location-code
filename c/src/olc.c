@@ -103,7 +103,9 @@ void OLC_LocationToIntegers(const OLC_LatLon* degrees,
   if (lon < 0) {
     // If after adding 180 it is still less than zero, do integer division
     // on a full longitude (360) and add the remainder.
-    lon = lon % (2 * OLC_kLonMaxDegrees * kGridLonPrecisionInverse) +
+    // The second % keeps an exact multiple of 360 degrees at 0 (not 360).
+    lon = (lon % (2 * OLC_kLonMaxDegrees * kGridLonPrecisionInverse) +
+           (2 * OLC_kLonMaxDegrees * kGridLonPrecisionInverse)) %
           (2 * OLC_kLonMaxDegrees * kGridLonPrecisionInverse);
   } else if (lon >= 2 * OLC_kLonMaxDegrees * kGridLonPrecisionInverse) {
     // If it's greater than 360, just get the integer division remainder.
