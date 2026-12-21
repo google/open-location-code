@@ -413,9 +413,8 @@ public final class OpenLocationCode {
   }
 
   /**
-   * Returns short {@link OpenLocationCode} from the full Open Location Code created by removing
-   * four or six digits, depending on the provided reference point. It removes as many digits as
-   * possible.
+   * Returns a short {@link OpenLocationCode} by removing as many leading pairs of digits as the
+   * reference point allows, leaving at least one pair of digits.
    *
    * @param referenceLatitude Degrees.
    * @param referenceLongitude Degrees.
@@ -434,9 +433,9 @@ public final class OpenLocationCode {
         Math.max(
             Math.abs(referenceLatitude - codeArea.getCenterLatitude()),
             Math.abs(referenceLongitude - codeArea.getCenterLongitude()));
-    // We are going to check to see if we can remove three pairs, two pairs or just one pair of
-    // digits from the code.
-    for (int i = 4; i >= 1; i--) {
+    // If there are no digits after the separator, removing all four pairs would leave just "+".
+    int maxPairs = code.length() == SEPARATOR_POSITION + 1 ? 3 : 4;
+    for (int i = maxPairs; i >= 1; i--) {
       // Check if we're close enough to shorten. The range must be less than 1/2
       // the precision to shorten at all, and we want to allow some safety, so
       // use 0.3 instead of 0.5 as a multiplier.
