@@ -70,6 +70,18 @@ public class ShorteningTest {
   }
 
   @Test
+  public void testShortenEightDigitCodeAtCenter() {
+    OpenLocationCode full = new OpenLocationCode("8FVC9G8F+");
+    OpenLocationCode.CodeArea area = full.decode();
+    double latitude = area.getCenterLatitude();
+    double longitude = area.getCenterLongitude();
+
+    OpenLocationCode shortened = full.shorten(latitude, longitude);
+    Assert.assertEquals("8F+", shortened.getCode());
+    Assert.assertEquals(full, shortened.recover(latitude, longitude));
+  }
+
+  @Test
   public void testRecovering() {
     for (TestData testData : testDataList) {
       if (!"B".equals(testData.testType) && !"R".equals(testData.testType)) {
