@@ -362,6 +362,9 @@ static int analyse(const char* code, size_t size, CodeInfo* info) {
     if (!ok && code[j] == kPaddingCharacter) {
       if (info->pad_first < 0) {
         info->pad_first = j;
+      } else if (j != info->pad_last + 1) {
+        // Padding must form one contiguous run.
+        return 0;
       }
       info->pad_last = j;
       ok = 1;
