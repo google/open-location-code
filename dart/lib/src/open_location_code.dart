@@ -132,9 +132,9 @@ bool isValid(String code) {
     if (code.indexOf(padding) == 0) {
       return false;
     }
-    // There can only be one group and it must have even length.
+    // A single group of padding must extend to the separator.
     var padMatch = RegExp('($padding+)').allMatches(code).toList();
-    if (padMatch.length != 1) {
+    if (padMatch.length != 1 || padMatch.first.end != separatorIndex) {
       return false;
     }
     var matches = padMatch.first.group(0);

@@ -250,8 +250,8 @@ function isValid(code) {
     ) {
       return false;
     }
-    // If the code is long enough to end with a separator, make sure it does.
-    if (code.charAt(code.length - 1) != SEPARATOR) {
+    // Padding must reach the final separator.
+    if (code.slice(-2) != PADDING_CHARACTER + SEPARATOR) {
       return false;
     }
   }
