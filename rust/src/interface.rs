@@ -58,15 +58,9 @@ pub fn is_valid(code: &str) -> bool {
             // If there is padding, the code must end with the separator char
             return false;
         }
-        let eppos = code.rfind(PADDING_CHAR).unwrap();
-        if eppos - ppos % 2 == 1 {
-            // Must have even number of padding chars
-            return false;
-        }
-        // Extract the padding from the code (mutates code)
-        let padding: String = code.drain(ppos..eppos + 1).collect();
-        if padding.chars().any(|c| c != PADDING_CHAR) {
-            // Padding must be one, contiguous block of padding chars
+        // Padding must extend to the separator. Both positions are even,
+        // so this also ensures an even number of padding characters.
+        if code.drain(ppos..spos).any(|c| c != PADDING_CHAR) {
             return false;
         }
     }

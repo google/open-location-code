@@ -162,9 +162,8 @@ def isValid(code):
         if pad == 0:
             return False
 
-        # There can only be one group and it must have even length.
-        rpad = code.rfind(PADDING_CHARACTER_) + 1
-        pads = code[pad:rpad]
+        # Padding must fill an even number of positions up to the separator.
+        pads = code[pad:sep]
         if len(pads) % 2 == 1 or pads.count(PADDING_CHARACTER_) != len(pads):
             return False
         # If the code is long enough to end with a separator, make sure it does.
